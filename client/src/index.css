@@ -1,0 +1,63 @@
+/* Copy to client/src/index.css. Tailwind v4. Use these classes; do not invent new colours. */
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f5f7fa;  --color-ink: #14213d;  --color-muted: #56627a;
+  --color-line: #dde2ea;   --color-board: #102a56; --color-live: #f2a900;
+  --color-four: #0a5fd6;   --color-six: #6d28d9;   --color-wicket: #c81e3a;
+  --font-sans: 'Barlow', system-ui, sans-serif;
+  --font-score: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+}
+body { @apply bg-paper text-ink font-sans antialiased; }
+:focus-visible { outline: 3px solid var(--color-live); outline-offset: 2px; }
+
+.board { @apply sticky top-0 z-10 bg-board text-white px-4 py-3; }
+.score { @apply font-score font-bold tabular-nums leading-none; font-size: clamp(3rem, 16vw, 5rem); }
+.panel { @apply bg-white border border-line rounded-xl; }
+/* Tailwind v4 cannot @apply the custom .btn class, so share the base rule. */
+.btn, .btn-primary, .btn-quiet { @apply min-h-11 rounded-lg px-4 font-semibold disabled:opacity-50; }
+.btn-primary { @apply bg-live text-ink; }
+.btn-quiet { @apply border border-line bg-white text-ink; }
+.field { @apply min-h-11 w-full rounded-lg border border-line bg-white px-3 text-base; }
+.field::placeholder { color: var(--color-muted); opacity: 1; }
+.field[aria-invalid="true"] { border-color: var(--color-wicket); }
+.tab { @apply min-h-11 flex-1 border-b-2 border-transparent text-sm font-semibold text-muted; }
+.tab[aria-selected="true"] { @apply border-board text-ink; }
+.chip { @apply grid size-9 shrink-0 place-items-center rounded-full bg-white text-ink font-score font-bold; }
+.chip-four { @apply bg-four text-white; }
+.chip-six { @apply bg-six text-white; }
+.chip-wicket { @apply bg-wicket text-white; }
+.chip-new { animation: pop .35s ease-out; }
+.skeleton { @apply animate-pulse rounded-lg bg-line; }
+.skeleton-dark { @apply animate-pulse rounded-lg bg-white/15; }
+@keyframes pop { from { transform: scale(.4); opacity: 0 } 60% { transform: scale(1.12) } to { transform: scale(1); opacity: 1 } }
+
+/* Project additions built from the same tokens. */
+.btn-sm { @apply min-h-11 px-3 text-sm; }
+.brand-mark { @apply grid size-8 shrink-0 place-items-center rounded-lg bg-board font-score text-xl font-bold leading-none text-live; }
+.error-box { @apply rounded-lg border border-wicket/25 bg-wicket/5 px-3 py-2 text-sm font-medium text-wicket; }
+.empty-state { @apply flex flex-col items-center justify-center gap-2 px-5 py-10 text-center; }
+.over-strip { scrollbar-width: none; }
+.over-strip::-webkit-scrollbar { display: none; }
+.chat-list { scrollbar-width: thin; scrollbar-color: var(--color-line) transparent; }
+.chat-panel { height: min(34rem, calc(100dvh - 26rem)); min-height: 20rem; }
+@media (max-width: 1023px) {
+  .chat-panel { height: min(36rem, calc(100dvh - 24rem)); min-height: 18rem; }
+}
+.tabbar-mobile { overflow-x: auto; scrollbar-width: none; }
+.tabbar-mobile::-webkit-scrollbar { display: none; }
+.tabbar-mobile .tab { flex: 1 1 auto; min-width: 2.75rem; padding-inline: .2rem; font-size: .8rem; }
+@media (max-width: 340px) { .tabbar-mobile .tab { padding-inline: .125rem; font-size: .75rem; } }
+/* With extras, shrink the non-interactive chips on narrow phones so a typical
+   over still fits; a very long over scrolls sideways inside the strip. */
+@media (max-width: 480px) {
+  .chips-dense .chip { width: 1.75rem; height: 1.75rem; font-size: .75rem; line-height: 1; }
+}
+
+.board-flash { animation: wicket-flash .9s ease-out; }
+@keyframes wicket-flash { 0% { background-color: var(--color-wicket); } 100% { background-color: var(--color-board); } }
+.wicket-banner { animation: banner-in .22s ease-out; }
+@keyframes banner-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; scroll-behavior: auto !important; } }

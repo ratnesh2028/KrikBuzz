@@ -20,6 +20,7 @@ export function createMatchesRouter({ db, simulator }) {
       matches: [{
         id: MATCH_ID,
         teams: TEAMS.map((team) => team.name),
+        squads: Object.fromEntries(TEAMS.map((team) => [team.name, team.players])),
         status: 'live',
         cycle: state.cycle,
         innings: state.innings,
