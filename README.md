@@ -141,6 +141,7 @@ To take this from local to a live link (and finish Phases 2 and 8), the followin
 
 ## Docs
 
+- [Screenshots](docs/screenshots/index.html) — 41 frames of every state at 360×800 and 1280×800 (open the HTML file in any browser).
 - [ARCHITECTURE.md](ARCHITECTURE.md) — diagram, data model, ball flow, replay, locking, AI grounding, trade-offs, scaling.
 - [docs/learn/interview.md](docs/learn/interview.md) — walkthrough Q&A to prepare for the interview.
 - `docs/learn/phase-1.md` … `phase-6.md` — plain-language notes per phase.
