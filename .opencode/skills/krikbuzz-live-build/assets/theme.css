@@ -1,0 +1,31 @@
+/* Copy to client/src/index.css. Tailwind v4. Use these classes; do not invent new colours. */
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f5f7fa;  --color-ink: #14213d;  --color-muted: #56627a;
+  --color-line: #dde2ea;   --color-board: #102a56; --color-live: #f2a900;
+  --color-four: #0a5fd6;   --color-six: #6d28d9;   --color-wicket: #c81e3a;
+  --font-sans: 'Barlow', system-ui, sans-serif;
+  --font-score: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+}
+body { @apply bg-paper text-ink font-sans antialiased; }
+:focus-visible { outline: 3px solid var(--color-live); outline-offset: 2px; }
+
+.board { @apply sticky top-0 z-10 bg-board text-white px-4 py-3; }
+.score { @apply font-score font-bold tabular-nums leading-none; font-size: clamp(3rem, 16vw, 5rem); }
+.panel { @apply bg-white border border-line rounded-xl; }
+.btn { @apply min-h-11 rounded-lg px-4 font-semibold disabled:opacity-50; }
+.btn-primary { @apply btn bg-live text-ink; }
+.btn-quiet { @apply btn border border-line bg-white text-ink; }
+.field { @apply min-h-11 w-full rounded-lg border border-line bg-white px-3 text-base; }
+.tab { @apply min-h-11 flex-1 border-b-2 border-transparent text-sm font-semibold text-muted; }
+.tab[aria-selected="true"] { @apply border-board text-ink; }
+.chip { @apply grid size-9 shrink-0 place-items-center rounded-full bg-white text-ink font-score font-bold; }
+.chip-four { @apply bg-four text-white; }
+.chip-six { @apply bg-six text-white; }
+.chip-wicket { @apply bg-wicket text-white; }
+.chip-new { animation: pop .35s ease-out; }
+.skeleton { @apply animate-pulse rounded-lg bg-line; }
+@keyframes pop { from { transform: scale(.4); opacity: 0 } 60% { transform: scale(1.12) } to { transform: scale(1); opacity: 1 } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; scroll-behavior: auto !important; } }

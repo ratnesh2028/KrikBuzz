@@ -1,0 +1,17 @@
+{
+  "name": "krikbuzz-live",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Krikbuzz Live — a live cricket match centre with ball-by-ball data, fan predictions, chat and grounded AI.",
+  "scripts": {
+    "build": "npm --prefix server ci && npm --prefix client ci --include=dev && npm --prefix client run build",
+    "start": "node server/src/index.js",
+    "test": "node --test \"server/test/*.test.js\"",
+    "smoke": "node scripts/smoke.mjs",
+    "dev:server": "node --watch server/src/index.js",
+    "dev:client": "npm --prefix client run dev"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
