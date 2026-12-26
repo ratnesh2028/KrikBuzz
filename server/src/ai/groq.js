@@ -32,8 +32,16 @@ export function createGroqClient({ apiKey, model, baseUrl, fetchImpl = fetch, co
       }
       if (!res.ok) return null;
       const data = await res.json();
-      const content = data?.choices?.[0]?.message?.content;
-      return typeof content === 'string' && content.trim() ? content.trim() : null;
+      const message = data?.choices?.[0]?.message;
+      const content = typeof message?.content === 'string' ? message.content.trim() : '';
+      if (content) return content;
+      // Some reasoning models occasionally place the answer in reasoning when
+      // content is empty; only use it when it contains parseable JSON.
+      const reasoning = typeof message?.reasoning === 'string' ? message.reasoning.trim() : '';
+      if (reasoning) {
+        try { extractJson(reasoning); return reasoning; } catch { return null; }
+      }
+      return null;
     } catch {
       return null;
     }
