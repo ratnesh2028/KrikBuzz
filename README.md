@@ -45,17 +45,18 @@ Copy `.env.example` to `.env` and fill it in yourself — never paste secrets in
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | recommended | Seeds/updates the admin account at boot. Needed for the simulator endpoint. Set both or neither. |
 | `GROQ_API_KEY` | no | Enables Groq for commentary, chat moderation and question intent. Without it the app uses deterministic templates and a local blocklist. |
 | `GROQ_MODEL` | no (`openai/gpt-oss-20b`) | Groq model id. Check Groq's model list before changing. |
-| `DEMO_LOGIN`, `DEMO_EMAIL`, `DEMO_PASSWORD` | no | When `DEMO_LOGIN=true` and both values are set, seeds a demo fan account and shows a "Use demo login" button on `/login` via `GET /api/config`. Leave off in production unless you approve sharing these credentials publicly. |
+| `DEMO_LOGIN`, `DEMO_EMAIL`, `DEMO_PASSWORD` | no | When `DEMO_LOGIN=true` and both values are set, seeds a demo fan account and shows a "Use demo login" button on `/login` via `GET /api/config`. The demo fan below is approved for public display; leave the feature off if you do not want it on a public deployment. |
 
 ## Test logins
 
-- **Production:** the admin email/password, a demo fan login, and whether demo logins may appear in the public README have **not been chosen or approved yet** — see [Next steps](#next-steps). Until then `DEMO_LOGIN` stays off on the live service and no demo credentials are published here.
-- **Local development:** a demo fan account exists only if your own `.env` sets `DEMO_LOGIN=true` together with `DEMO_EMAIL` and `DEMO_PASSWORD`; the app then seeds that fan at boot and shows a "Use demo login" button on `/login` (via `GET /api/config`). The admin account comes from `ADMIN_EMAIL` / `ADMIN_PASSWORD` in your `.env`. No real credentials are stored in this repo.
+- **Demo fan (public — approved for public display by the project owner on 25 Dec 2026):** `demo@krikbuzz.local` / `DemoFan!2026`. It is a normal `fan` account (no admin rights) that can chat, predict, ask and appear on the leaderboard. When `DEMO_LOGIN=true` with these values in the environment, `/login` also shows a one-click "Use demo login" button via `GET /api/config`.
+- **Admin:** seeded at boot from `ADMIN_EMAIL` / `ADMIN_PASSWORD`; the admin credentials are not published here.
+- **Local development:** the same env variables control both accounts in any environment — no real credentials are stored in this repo. If `DEMO_LOGIN` is not `true` (or the demo email/password are unset), the demo account is not seeded and the button is hidden.
 - New fans can always create their own account at `/signup` (signup always creates a `fan`; roles cannot be self-assigned).
 
 ## Feature status (honest)
 
-Local status was verified on 2026-12-25 against a local MongoDB with `GROQ_API_KEY` unset (deterministic fallback mode). "Live" means the public Render URL, which does not exist yet.
+Verified on 2026-12-25/26 against a local MongoDB with `GROQ_API_KEY` unset (deterministic fallback mode), both locally and through a temporary public HTTPS tunnel where the full smoke suite and all 4 browser flows passed. "Live" means the permanent public Render URL, which does not exist yet.
 
 | Area | Local | Live | Notes |
 |---|---|---|---|
@@ -124,7 +125,7 @@ To take this from local to a live link (and finish Phases 2 and 8), the followin
 
 1. A **new public GitHub repository** created after 21 December 2026, and push access (or you push this repo yourself).
 2. **Secrets pasted by you into `.env`** (local) and later into Render's dashboard — never into chat and never committed: `MONGODB_URI` (Atlas free tier, Singapore region) and `GROQ_API_KEY`.
-3. Production **`ADMIN_EMAIL` / `ADMIN_PASSWORD`**, a **demo fan login** if you want one, and your decision on whether demo logins may appear in the public README.
+3. Production **`ADMIN_EMAIL` / `ADMIN_PASSWORD`** (the public demo fan login above is already approved and documented).
 4. Your **Render account actions** (New Web Service, connect repo, env vars) — follow [Deploy](#deploy-render--atlas) and `docs/learn/phase-2.md`.
 5. After deploy: run `node scripts/smoke.mjs https://<app>` against the live URL, verify AI with the real key, add the UptimeRobot monitor, and submit before **Sun 27 Dec 2026, 11:59 PM IST**.
 
@@ -134,7 +135,7 @@ To take this from local to a live link (and finish Phases 2 and 8), the followin
 - **Phase 2 (deploy):** not performed yet — waiting on the user's repo, Atlas URI, Groq key and Render account.
 - **Phase 3 (simulator, realtime, replay):** AI coding assistant implemented the simulator, hub, replay ordering and tested it with the provided smoke script; no runtime AI calls.
 - **Phase 4 (predictions, leaderboard, chat):** AI coding assistant implemented the mutex-protected prediction lock, per-cycle leaderboard and rate-limited chat; no runtime AI calls.
-- **Phase 5 (Groq commentary, ask, moderation):** AI coding assistant wrote server-side Groq calls with timeouts, validation of generated lines, intent-only classification and local fallbacks; runtime Groq was not exercised because no API key was available.
+- **Phase 5 (Groq commentary, ask, moderation):** AI coding assistant wrote server-side Groq calls with timeouts, validation of generated lines, intent-only classification and local fallbacks; the HTTP request/response and 429 cooldown path are tested against a local stub, but runtime Groq was not exercised because no API key was available.
 - **Phase 6 (UI):** AI coding assistant built the React client and its accessibility/360px audit scripts; no runtime AI calls in the browser (all AI stays on the server).
 - **Phase 7 (bonus PWA / voice):** not started.
 - **Phase 8 (docs, live test):** AI coding assistant drafted these docs; live deploy test is still pending.
